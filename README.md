@@ -1,53 +1,67 @@
-# /lead-finder: a free Claude skill that finds you customers on social media
+# /solupair-lead-finder: find South African customers on social media
 
-Type `/lead-finder` and paste in your website. Claude works out what you sell and who buys it, then scrolls **Instagram, TikTok, Facebook and YouTube** in your own browser to find real people who've posted that they need something like it. For each person you get their biggest problem, what they wish they had and what's stopping them from buying, **in their own words, with a link to the post**, and a personal message written from the exact words they posted.
+A Claude skill for [Solupair](https://solupair.co.za) (WhatsApp chatbots, websites and small-business systems). It scrolls **Facebook (groups first), X, TikTok, YouTube and Instagram** in your own browser for South Africans who publicly asked for what Solupair builds ("any recs for a web developer in Durban?", "I double book all the time") or who describe the problem it solves. For each person you get their problem, wish and objection **in their own words, with a link to the post**, and a short reply written from what they actually said.
 
-**It never sends anything.** You get a clean list (a page with "Open their post" and "Copy message" buttons, plus a spreadsheet), and you hit send yourself. No extra accounts, no API keys, nothing to pay for.
+**It never sends anything.** You get a list page (with "Open their post" and "Copy message" buttons) and a spreadsheet, and you send each reply yourself.
+
+Adapted from [maverickmaltin/lead-finder](https://github.com/maverickmaltin/lead-finder) (MIT). See [What changed](#what-changed-from-the-original).
 
 ## Install
 
-In the Claude desktop app, click **Code**, then paste this and press Enter:
+In Claude Code, paste:
 
 ```
-Install the lead-finder skill from https://github.com/maverickmaltin/lead-finder
+Install the skill from https://github.com/HMalepe/LEAD-FINDER-MALEPE as ~/.claude/skills/solupair-lead-finder
 ```
 
-(Pasting just the link and saying "install this" works too.)
-
-### For Claude: how to install
-
-Run this one command (Mac, Linux, or Windows, where Claude Code's terminal is Git Bash). First note whether `~/.claude/skills` already exists.
+Or by hand:
 
 ```bash
-mkdir -p ~/.claude/skills && cd ~/.claude/skills && curl -fsSL https://github.com/maverickmaltin/lead-finder/archive/refs/heads/main.tar.gz | tar -xz && rm -rf lead-finder && mv lead-finder-main lead-finder && ls lead-finder/SKILL.md
+git clone https://github.com/HMalepe/LEAD-FINDER-MALEPE ~/.claude/skills/solupair-lead-finder
 ```
 
-(`git clone https://github.com/maverickmaltin/lead-finder ~/.claude/skills/lead-finder` gives the same result if git is installed.) The folder must end up as `~/.claude/skills/lead-finder/SKILL.md`. Then tell them in one line: *Installed. Now type /lead-finder and paste in your website.* If `~/.claude/skills` didn't exist before this install, add: *Type /reload-skills first (or open a new Code chat) so I can see it.*
+The folder must end up as `~/.claude/skills/solupair-lead-finder/SKILL.md`. Type `/reload-skills` (or open a new chat) so Claude sees it.
 
 ## Use it
 
-Type `/lead-finder yourwebsite.com`. Claude reads your site, scrolls the four platforms, writes a message for every person it finds, and opens your list. It takes a few minutes.
+```
+/solupair-lead-finder
+/solupair-lead-finder Pretoria salons
+/solupair-lead-finder dentists, WhatsApp bookings only
+```
+
+With nothing after it, it searches all of South Africa across all offers. It takes a few minutes.
 
 ## What you need
 
-- **Claude's Code tab** in the Claude desktop app (included with Claude Pro and up). The regular Claude chat doesn't have `/lead-finder` as a command.
-- **A browser Claude can use:** the [Claude in Chrome](https://support.claude.com/en/articles/12012173) extension (free with paid Claude plans; recommended, since you're probably already logged in to Instagram and Facebook there), or the browser built into the Claude desktop app. Instagram and Facebook search need you to be logged in to them in that browser; TikTok and YouTube work either way.
-- **Python 3** to build the list page, which most Macs already have. If yours doesn't, a box from Apple pops up offering to install it for free: click Install. (Without it, Claude writes the list as a simple table instead.)
+- **Claude Code** with a browser Claude can drive: the [Claude in Chrome](https://support.claude.com/en/articles/12012173) extension (recommended, you're probably already logged in to Facebook, X and Instagram there) or the Claude desktop app's built-in browser. Facebook, X and Instagram search need you logged in; TikTok and YouTube work either way.
+- **Python 3** to build the list page (without it, Claude writes a simple table).
 
 ## Good to know
 
-- **Read only.** Claude scrolls and reads like you would, at a normal pace. It never likes, follows, comments or sends anything, and never types your password.
-- **Public posts only.** It skips private groups.
-- **Real quotes only.** Before the list is made, every quote is checked word for word against what the person actually wrote.
-- **Send like a person.** Reply where people posted when you can, change the message if you like, and in groups check the rules about promotion first. Cold messages sent in bulk can break spam laws and get accounts banned, which is why this skill never sends for you.
-- **Reddit isn't included:** Reddit blocks Claude's tools.
-- Each search is saved in a `lead-finder` folder where you ran it.
+- **Read only, public posts only.** No likes, follows, comments or messages, no private groups, no passwords.
+- **Real quotes only.** Every quote is checked word for word against the person's post before the list is built.
+- **Public reply first.** South African law (POPIA section 69) restricts unsolicited electronic marketing, and cold DMs to strangers also get accounts banned. The messages default to a short public reply under the person's own request. This is guidance, not legal advice.
+- **Personal data.** The lead folder holds names and posts of real people. Delete it once you've worked the leads.
+- **No prices in messages.** Claude is told never to state prices, timelines or results for Solupair.
+- **Reddit isn't included:** it blocks Claude's tools.
 
 ## Files
 
 - `SKILL.md`: what Claude follows.
+- `references/solupair.md`: the offer, the buyer, South African search phrases and platforms. **Edit this to keep Solupair's facts current** (add confirmed offers at the bottom).
 - `references/browsing.md`: how Claude searches and reads each platform.
 - `references/messages.md`: how the messages are written.
-- `scripts/build_list.py`: checks the quotes and builds `lead-list.html` and `lead-list.csv`.
+- `scripts/build_list.py`: checks quotes and builds `lead-list.html` and `lead-list.csv`.
 
-MIT license. Made by Maverick Maltin ([@mavgpt](https://www.instagram.com/mavgpt/)). Not affiliated with Meta, TikTok or YouTube, or with other skills that share the name.
+## What changed from the original
+
+- Business profile is built in (`references/solupair.md`) instead of reading a website each run.
+- South African phrase bank (English recommendation-style, Afrikaans, a little isiZulu/Sesotho code-switching), SA cities, Facebook groups first, X added.
+- Two lead types (`asking`, `pain`) and a `service` tag (website, whatsapp, bookings, store, system).
+- Competitor filter (web developers and "DM me" sellers), POPIA-aware message rules, no pricing claims.
+- List output gains Type and Service columns; footer carries a POPIA reminder.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Original work copyright Maverick Maltin; modifications copyright Solupair (Pty) Ltd. Not affiliated with Meta, X, TikTok or YouTube, or with Maverick Maltin.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lead Finder: turn leads.json into the lead list (lead-list.html + lead-list.csv).
+"""Solupair Lead Finder (adapted from maverickmaltin/lead-finder, MIT): turn leads.json into the lead list (lead-list.html + lead-list.csv).
 
   python3 build_list.py FOLDER
 
@@ -17,8 +17,10 @@ import sys
 import unicodedata
 from pathlib import Path
 
-NAMES = {"tiktok": "TikTok", "instagram": "Instagram", "facebook": "Facebook", "youtube": "YouTube"}
-ORDER = ["instagram", "tiktok", "facebook", "youtube"]
+NAMES = {"tiktok": "TikTok", "instagram": "Instagram", "facebook": "Facebook", "youtube": "YouTube", "x": "X"}
+ORDER = ["facebook", "x", "tiktok", "youtube", "instagram"]
+SERVICES = {"website": "Website", "whatsapp": "WhatsApp assistant", "bookings": "Bookings", "store": "Online store / orders", "system": "Business system"}
+TYPES = {"asking": "Asked for it", "pain": "Has the problem"}
 LABELS = [("problem", "Biggest problem"), ("wish", "What they wish they had"), ("objection", "What's stopping them")]
 
 
@@ -109,7 +111,8 @@ def main():
             "platform": platform, "kind": src.get("kind") or "post", "author": src.get("author") or "(name hidden)",
             "author_url": src.get("author_url") or "", "url": src.get("url"), "posted": src.get("posted") or "",
             "text": src.get("text") or "", "on_author": on.get("author", ""), "on_text": on.get("text", ""),
-            "why": (lead.get("why") or "").strip(), "message": (lead.get("message") or "").strip(),
+            "why": (lead.get("why") or "").strip(),
+            "service": (lead.get("service") or "").strip().lower(), "lead_type": (lead.get("lead_type") or "").strip().lower(), "message": (lead.get("message") or "").strip(),
             "send_how": (lead.get("send_how") or "").strip(), **quotes,
         })
 
@@ -137,10 +140,10 @@ def main():
 def write_csv(path, rows):
     with open(path, "w", newline="", encoding="utf-8-sig") as f:
         w = csv.writer(f)
-        w.writerow(["Name", "Platform", "Post link", "Profile link", "Posted", "Biggest problem",
+        w.writerow(["Name", "Platform", "Type", "Service", "Post link", "Profile link", "Posted", "Biggest problem",
                     "What they wish they had", "What's stopping them", "Message", "How to send", "Their full post"])
         for r in rows:
-            w.writerow([r["author"], NAMES[r["platform"]], r["url"], r["author_url"], r["posted"],
+            w.writerow([r["author"], NAMES[r["platform"]], TYPES.get(r["lead_type"], r["lead_type"]), SERVICES.get(r["service"], r["service"]), r["url"], r["author_url"], r["posted"],
                         " | ".join(r["problem"]), " | ".join(r["wish"]), " | ".join(r["objection"]),
                         r["message"], r["send_how"], r["text"]])
 
@@ -158,8 +161,8 @@ h1{font-size:30px;line-height:1.2;margin:0 0 6px}.sub{color:var(--muted);margin:
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 16px;margin:0 0 16px}
 .card.sent{opacity:.55}.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:8px}
 .badge{font-size:13px;font-weight:700;letter-spacing:.02em;color:#fff;border-radius:6px;padding:3px 8px}
-.instagram{background:#c13584}.tiktok{background:#111}.facebook{background:#1877f2}.youtube{background:#e00}.reddit{background:#ff4500}
-@media (prefers-color-scheme:dark){.tiktok{background:#444}}
+.instagram{background:#c13584}.x{background:#111}.chip{font-size:13px;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}.tiktok{background:#111}.facebook{background:#1877f2}.youtube{background:#e00}.reddit{background:#ff4500}
+@media (prefers-color-scheme:dark){.tiktok,.x{background:#444}}
 .who{font-weight:700;font-size:19px}.who a{color:inherit}.when{color:var(--muted);font-size:15px}
 .ctx{color:var(--muted);font-size:15px;margin:0 0 10px}
 .q{margin:10px 0 0}.q h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 4px}
@@ -196,11 +199,11 @@ def write_html(path, rows, biz, state, today, mode):
     name = biz.get("name") or biz.get("website") or "your business"
     out = ["<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>",
            "<title>Lead list: %s</title><style>%s</style></head><body><main>" % (e(name), CSS),
-           "<h1>%d people who need what you sell</h1>" % len(rows),
+           "<h1>%d South African leads for Solupair</h1>" % len(rows),
            "<p class='sub'>%s%s &middot; found %s</p>" % (e(name), (" &middot; " + e(biz.get("sells"))) if biz.get("sells") else "", e(today)),
            "<div class='stats'>" + "".join("<span class='stat'>%s: <b>%d</b></span>" % (NAMES[p], per[p]) for p in ORDER) + "</div>",
            "<div class='note'><b>Nothing has been sent.</b> Open each post, check the person is still a fit, adjust the message if you like, then send it yourself. "
-           "Reply where they posted when you can, and in groups check the rules about promotion first.</div>"]
+           "Reply publicly where they posted when you can, don't send cold DMs in bulk (POPIA s69), and in groups check the rules about promotion first.</div>"]
     out.append("<div class='filters'><button class='on' data-p='all'>Everyone (%d)</button>%s</div>" % (
         len(rows), "".join("<button data-p='%s'>%s (%d)</button>" % (p, NAMES[p], per[p]) for p in ORDER if per[p])))
     for i, r in enumerate(rows, 1):
@@ -211,9 +214,10 @@ def write_html(path, rows, biz, state, today, mode):
             ctx = "<p class='ctx'>Commented on %s%s</p>" % (e(r["on_author"]) + "'s post" if r["on_author"] else "a post",
                                                           (": &ldquo;" + e(r["on_text"]) + "&rdquo;") if r["on_text"] else "")
         out.append("<article class='card' data-id='%s' data-p='%s'><div class='top'><span class='badge %s'>%s</span>"
-                   "<span class='who'>%s</span><span class='when'>%s %s</span></div>%s" % (
+                   "<span class='who'>%s</span><span class='when'>%s %s</span>%s</div>%s" % (
                        e(r["url"]), r["platform"], r["platform"], NAMES[r["platform"]].upper(), who, kind,
-                       ("&middot; " + e(r["posted"])) if r["posted"] else "", ctx))
+                       ("&middot; " + e(r["posted"])) if r["posted"] else "",
+                       "".join("<span class='chip'>%s</span>" % e(c) for c in (TYPES.get(r["lead_type"], r["lead_type"]), SERVICES.get(r["service"], r["service"])) if c), ctx))
         for key, label in LABELS:
             if r[key]:
                 out.append("<div class='q'><h3>%s</h3>%s</div>" % (label, "".join("<blockquote>&ldquo;%s&rdquo;</blockquote>" % e(q) for q in r[key])))
@@ -227,7 +231,7 @@ def write_html(path, rows, biz, state, today, mode):
         out.append("<div class='btns'><a class='btn' href='%s' target='_blank' rel='noopener'>Open their %s</a>%s"
                    "<label class='sentbox'><input type='checkbox' class='sent'> I sent it</label></div></article>" % (
                        e(r["url"]), kind, "<button class='btn ghost copy'>Copy message</button>" if r["message"] else ""))
-    out.append("<footer>Made with the free /lead-finder skill for Claude. Read from public posts in your own browser; nothing was liked, followed or sent.</footer>")
+    out.append("<footer>Adapted from the MIT-licensed lead-finder skill for Claude. Read from public posts in your own browser; nothing was liked, followed or sent. This list holds personal information (POPIA): delete it once the leads are worked.</footer>")
     out.append("<script>%s</script></main></body></html>" % JS)
     Path(path).write_text("\n".join(out), encoding="utf-8")
 

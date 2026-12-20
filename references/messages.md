@@ -1,37 +1,45 @@
-# Writing the messages
+# Writing the messages (Solupair)
 
-One message per person, each built on what that person actually said. The user sends every message themselves, so write something they'd be proud to put their name on.
-
-Don't stop to ask anything: this is written in the same run as the search. Sign with the owner's first name if the website shows it; otherwise end without a sign-off (their name already shows on their own account). Never leave placeholders like [your name] in a message.
+One message per person, built on what that person actually said. The user sends every message themselves, so write something they'd be proud to put their name on. Sign **Holiday, Solupair** unless the user tells you otherwise. Never leave placeholders like [your name].
 
 ## The shape
 
-1. **Start from their words.** Pick one short phrase they actually wrote (from their quotes) and use it word for word, in quotation marks or woven into the sentence: You said "every tutorial goes way too fast for me", and honestly, that's the most common thing I hear. Say where you saw it accurately: a comment is a comment, not a post.
-2. **Give something useful first.** One real tip, a straight answer to their question, or a bit of empathy that shows you understood the specific problem. It should help even if they never buy.
-3. **Mention the business honestly and lightly**, only as it relates to their problem: "I run [business], where I help people with exactly this."
-4. **If something stopped them, meet it gently.** If they said it's too expensive and the business has a free option on its website, mention it. If they said they're "too old" or "not techy", reassure them in a sentence. Never invent an offer, price, discount or result the website doesn't show.
-5. **End with an easy, no-pressure question** ("Want me to send you the link?", "Happy to point you to it if it helps.") rather than pasting links, which look like spam in a first message and often get filtered.
-6. **Sign off** with the owner's first name if you know it.
+1. **Start from their words**: one short phrase they wrote, used word for word. Say where you saw it accurately (a post is a post, a comment is a comment, a group is a group).
+2. **Give something useful first.** One real, specific tip or a straight answer: for a salon with no-shows, "a reminder the day before cuts most of them"; for a website request, "ask whoever builds it to put the domain in your name". It should help even if they never reply.
+3. **Mention Solupair lightly and only where it fits**: "I build WhatsApp assistants and websites for small SA businesses at Solupair." One sentence.
+4. **Meet the objection gently** if they gave one. No prices, no discounts, no timelines (rule 5). If cost was the worry, say it depends on what they need and offer to talk it through.
+5. **End with one easy question**, no links in a first message ("Want me to show you how it would work for your salon?").
+6. **Opt-out line for DMs only**: add "No stress if not, just say and I won't message again." Public replies don't need it.
 
 ## Rules
 
-- 2 to 4 short sentences, under 70 words. A public comment reply should be even shorter (1 or 2 sentences).
-- Plain, warm, human. Write like a real person who read their post, not a marketer. No hype words ("game-changer", "unlock", "revolutionary"), no fake urgency, no "I came across your profile", no more than one emoji.
-- Every message different. If two people said similar things, still write each one around their own words.
-- Honest: no claims about the business that aren't on its website, no pretending to be a customer, no pretending you know them.
-- Be extra gentle with sensitive posts (health, money trouble, grief, job loss). Lead with support, keep any mention of the business very light, and skip the sales line entirely if it would feel like taking advantage.
-- Never write to anyone who seems to be under 18 (drop them from the list instead).
+- **Public reply first.** Where they posted publicly, the default `send_how` is a short public reply under their post (1 or 2 sentences, under 40 words), because it's visible, solicited by their own request and doesn't land in a stranger's message requests. Offer the longer message as a DM follow-up only if they reply or invite it. For `pain` leads (not asking), prefer the public page's "message" button as a normal business enquiry, never a comment that calls them out.
+- DM version: 2 to 4 short sentences, under 70 words.
+- Plain, warm, South African-casual but professional. "Hi Thandi" not "Dear Sir". No hype ("game-changer", "unlock", "supercharge"), no fake urgency, no "I came across your profile", at most one emoji.
+- Reply in the language they wrote (see `references/solupair.md`). Don't fake isiZulu or Sesotho.
+- Every message different, even for similar posts.
+- Honest: nothing about Solupair that isn't in `references/solupair.md`; no pretending to be a customer or to know them.
+- Groups: if the group's rules ban promotion or suppliers, don't write a promotional reply; write a purely helpful one and set `send_how` to "Helpful reply only, this group bans promotion; let them DM you".
+- Sensitive posts (money trouble, health, grief, a failed business): lead with support, keep Solupair out of it or very light, and skip the sales line if it would feel like taking advantage.
+- Health businesses: never suggest the bot answers clinical questions. Say it handles bookings and FAQs and passes anything medical to a person.
+- Never write to anyone who seems under 18 (drop them).
 
 ## Where to send (`send_how`)
 
-- **TikTok, Instagram, Facebook comments:** "Reply to their comment" for a short public reply, or "Send a DM on Instagram/TikTok/Facebook" for the full message. Mention that a DM from someone they don't follow lands in their message requests.
-- **YouTube comments:** "Reply to their comment on the YouTube video" (YouTube has no DMs). Keep it short and helpful, since the creator and everyone else can see it.
-- **Facebook group posts:** "Reply to their post in the group (check the group's rules first)".
+- **Facebook group post:** "Reply under their post in the group (check the group rules first)". If they asked for DMs ("inbox me"), "Send a Messenger message, it lands in their message requests".
+- **Facebook page or Instagram business account (pain leads):** "Send the business a message from its public page, as an ordinary enquiry".
+- **X:** "Reply to their post" (public); DMs usually only work if they follow you, so don't suggest them.
+- **TikTok / Instagram comments:** "Reply to their comment", or "DM (lands in message requests)".
+- **YouTube comments:** "Reply to their comment (YouTube has no DMs; keep it short and helpful)".
 
-## Example
+## Examples
 
-Their comment on a TikTok about ChatGPT for beginners: "I'm 68 and every time I try one of these I get lost after step 2. Is there anything that goes slow??"
+Facebook group post: "Hi guys, looking for someone to build a booking website for my nail studio in Midrand. Clients keep booking on WhatsApp and I double book all the time."
 
-Message: You said you "get lost after step 2", and you're far from alone. Try typing your question to ChatGPT exactly like you'd ask a friend, then add "explain it slowly, one step at a time". I make simple step-by-step guides for exactly this, all free. Want me to send you the one for beginners? – Maverick
+Public reply: Hi Lerato, double bookings on WhatsApp are so common. Even a simple "pick a slot" link that blocks taken times fixes most of it. I build booking and WhatsApp setups for small SA salons at Solupair, happy to show you how it'd work for your studio if you'd like. – Holiday
 
-send_how: Reply to their comment on the TikTok video, or send them a TikTok DM (it lands in their message requests).
+DM version (only if invited): Hi Lerato, you said you "double book all the time". Easiest fix is a booking flow where taken slots can't be picked, plus a WhatsApp reminder the day before to cut no-shows. I build that for small salons at Solupair. Want me to show you how it would work for your studio? No stress if not, just say and I won't message again. – Holiday, Solupair
+
+X post: "Any recs for a web dev in Durban? My Facebook page is not cutting it anymore 😩"
+
+Reply: Hi Sipho, a proper site is a good move once the page is bringing in enquiries. Whoever you pick, make sure the domain is registered in your name. I build sites and WhatsApp automation at Solupair if you want a chat. – Holiday
